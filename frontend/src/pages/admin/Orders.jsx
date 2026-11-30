@@ -17,13 +17,13 @@ export default function Orders() {
     loadData();
   }, []);
 
-  async function updateStatus(id, order_status) {
+  async function updateOrder(id, payload) {
     try {
-      await api.put(`/orders/${id}/status`, { order_status });
-      toast.success('Order status updated');
+      await api.put(`/orders/${id}/status`, payload);
+      toast.success('Order updated & notification sent');
       loadData();
     } catch {
-      toast.error('Failed to update status');
+      toast.error('Failed to update order');
     }
   }
 
@@ -51,15 +51,16 @@ export default function Orders() {
       accessor: 'payment_status',
       sortable: true,
       render: (row) => (
-        <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${
-            row.payment_status === 'paid'
-              ? 'bg-emerald-100 text-emerald-800'
-              : 'bg-amber-100 text-amber-800'
-          }`}
+        <select
+          value={row.payment_status}
+          onChange={(e) => updateOrder(row.id, { payment_status: e.target.value })}
+          className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold capitalize outline-none focus:border-brand-500"
         >
-          {row.payment_status}
-        </span>
+          <option value="pending">Pending</option>
+          <option value="paid">Paid</option>
+          <option value="failed">Failed</option>
+          <option value="refunded">Refunded</option>
+        </select>
       ),
     },
     {
@@ -69,7 +70,7 @@ export default function Orders() {
       render: (row) => (
         <select
           value={row.order_status}
-          onChange={(e) => updateStatus(row.id, e.target.value)}
+          onChange={(e) => updateOrder(row.id, { order_status: e.target.value })}
           className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold capitalize outline-none focus:border-brand-500"
         >
           <option value="placed">Placed</option>

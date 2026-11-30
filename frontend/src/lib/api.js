@@ -57,8 +57,17 @@ function makeError(status, message) {
   return err;
 }
 
+function triggerEmailNotification(endpoint, order) {
+  const base = import.meta.env.VITE_API_URL || '';
+  fetch(`${base}/api/notify/${endpoint}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ order }),
+  }).catch((err) => console.warn('Email notification skipped:', err.message));
+}
+
 /**
- * In-browser REST API layer backed by localStorage (no backend/MySQL required).
+ * In-browser REST API layer backed by localStorage + Express SMTP notifications.
  */
 const api = {
   async get(url) {
@@ -354,6 +363,10 @@ const api = {
       store.orders.unshift(order);
       store.carts[user.id] = [];
       saveStore(store);
+      triggerEmailNotification('order-placed', order);
+      if (order.payment_status === 'paid') {
+        triggerEmailNotification('payment-update', order);
+      }
       return { data: { order } };
     }
 
@@ -399,8 +412,16 @@ const api = {
       const id = Number(url.split('/')[2]);
       const order = store.orders.find((o) => o.id === id);
       if (!order) throw makeError(404, 'Order not found');
+      const prevOrderStatus = order.order_status;
+      const prevPaymentStatus = order.payment_status;
       Object.assign(order, body);
       saveStore(store);
+      if (body.order_status && body.order_status !== prevOrderStatus) {
+        triggerEmailNotification('order-status', order);
+      }
+      if (body.payment_status && body.payment_status !== prevPaymentStatus) {
+        triggerEmailNotification('payment-update', order);
+      }
       return { data: { message: 'Order updated' } };
     }
 
