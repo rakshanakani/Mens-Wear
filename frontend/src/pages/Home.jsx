@@ -29,7 +29,7 @@ export default function Home() {
   function handleNewsletter(e) {
     e.preventDefault();
     if (!email.trim()) return;
-    toast.success('Welcome to Kora Men! Check your inbox for 10% off.');
+    toast.success('Welcome to WearVibe! Check your inbox for 10% off.');
     setEmail('');
   }
 
@@ -128,25 +128,33 @@ export default function Home() {
         </div>
 
         <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {categories.slice(0, 5).map((cat) => (
-            <Link
+          {categories.slice(0, 5).map((cat, idx) => (
+            <motion.div
               key={cat.id}
-              to={`/shop?category=${cat.slug}`}
-              className="group relative aspect-[3/4] overflow-hidden rounded-2xl bg-stone-200"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              whileHover={{ y: -4 }}
             >
-              <img
-                src={cat.image_url || FALLBACK_IMAGE}
-                alt={cat.name}
-                loading="lazy"
-                onError={handleImageError}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-              <div className="absolute bottom-4 left-4 text-white">
-                <h3 className="text-base font-bold">{cat.name}</h3>
-                <p className="text-xs text-stone-300">{cat.product_count || 0} Styles</p>
-              </div>
-            </Link>
+              <Link
+                to={`/shop?category=${cat.slug}`}
+                className="group relative block aspect-[3/4] overflow-hidden rounded-2xl bg-stone-200 shadow-sm transition-shadow hover:shadow-xl"
+              >
+                <img
+                  src={cat.image_url || FALLBACK_IMAGE}
+                  alt={cat.name}
+                  loading="lazy"
+                  onError={handleImageError}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+                <div className="absolute bottom-4 left-4 text-white">
+                  <h3 className="text-base font-bold">{cat.name}</h3>
+                  <p className="text-xs text-stone-300">{cat.product_count || 0} Styles</p>
+                </div>
+              </Link>
+            </motion.div>
           ))}
         </div>
       </section>
@@ -271,7 +279,7 @@ export default function Home() {
       {/* NEWSLETTER */}
       <section className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
         <h2 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
-          Join the Kora Gentlemen’s Club
+          Join the WearVibe Style Club
         </h2>
         <p className="mt-2 text-sm text-stone-600">
           Get early access to seasonal drops and an instant 10% welcome code.

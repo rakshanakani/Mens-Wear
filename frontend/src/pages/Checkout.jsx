@@ -64,7 +64,7 @@ export default function Checkout() {
         key: rp.key_id,
         amount: rp.amount,
         currency: rp.currency,
-        name: 'KORA MEN',
+        name: 'WEARVIBE',
         description: 'Menswear Order Payment',
         order_id: rp.razorpay_order_id,
         prefill: {

@@ -46,8 +46,8 @@ export default function AdminLayout({ title, children }) {
         }`}
       >
         <div className="flex items-center justify-between border-b border-stone-800 px-5 py-5">
-          <Link to="/" className="font-serif text-xl font-bold">
-            KORA <span className="text-brand-500">ADMIN</span>
+          <Link to="/" className="font-sans text-lg font-bold tracking-[0.18em] uppercase">
+            WEAR<span className="text-brand-500">VIBE</span> <span className="text-xs font-normal tracking-normal text-stone-400">Admin</span>
           </Link>
           <button onClick={() => setSidebarOpen(false)} className="lg:hidden">
             <X className="h-5 w-5 text-stone-400" />

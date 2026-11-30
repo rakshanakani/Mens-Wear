@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Package } from 'lucide-react';
 import api from '../lib/api';
 import { formatINR, handleImageError, FALLBACK_IMAGE } from '../lib/utils';
+import OrderTracker from '../components/OrderTracker';
 
 export default function MyOrders() {
   const [orders, setOrders] = useState([]);
@@ -56,7 +58,17 @@ export default function MyOrders() {
                   <span className="font-bold text-stone-900">
                     {formatINR(order.total_amount)}
                   </span>
+                  <Link
+                    to={`/track-order/${order.order_number}`}
+                    className="rounded-full border border-stone-300 px-3 py-1 text-xs font-semibold text-stone-700 transition hover:border-brand-600 hover:text-brand-600"
+                  >
+                    Track
+                  </Link>
                 </div>
+              </div>
+
+              <div className="my-4 border-b border-stone-100 pb-4">
+                <OrderTracker status={order.order_status} />
               </div>
 
               <div className="mt-4 space-y-3">

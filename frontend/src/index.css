@@ -8,16 +8,16 @@
   }
 }
 
-/* 60fps GPU-accelerated floating gradient mesh shapes */
+/* 60fps GPU-accelerated cloth-drape & gradient mesh animations */
 @keyframes floatSlow {
   0%, 100% {
     transform: translate3d(0, 0, 0) scale(1);
   }
   33% {
-    transform: translate3d(30px, -40px, 0) scale(1.06);
+    transform: translate3d(32px, -36px, 0) scale(1.06);
   }
   66% {
-    transform: translate3d(-25px, 25px, 0) scale(0.95);
+    transform: translate3d(-24px, 24px, 0) scale(0.96);
   }
 }
 
@@ -26,7 +26,25 @@
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    transform: translate3d(-35px, -30px, 0) scale(1.08);
+    transform: translate3d(-34px, -28px, 0) scale(1.08);
+  }
+}
+
+@keyframes clothWave {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) skewY(-1deg);
+  }
+  50% {
+    transform: translate3d(-3%, 12px, 0) skewY(1.5deg);
+  }
+}
+
+@keyframes clothWaveSlow {
+  0%, 100% {
+    transform: translate3d(-2%, 0, 0) skewY(1deg);
+  }
+  50% {
+    transform: translate3d(2%, -14px, 0) skewY(-1.5deg);
   }
 }
 
@@ -40,10 +58,22 @@
   will-change: transform;
 }
 
+.animate-cloth-wave {
+  animation: clothWave 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cloth-wave-slow {
+  animation: clothWaveSlow 19s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Respect user's reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
-  .animate-float-reverse {
+  .animate-float-reverse,
+  .animate-cloth-wave,
+  .animate-cloth-wave-slow {
     animation: none !important;
   }
   * {

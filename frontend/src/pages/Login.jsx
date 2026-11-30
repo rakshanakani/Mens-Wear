@@ -4,6 +4,7 @@ import toast from 'react-hot-toast';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import AnimatedBackground from '../components/AnimatedBackground';
+import BrandLogo from '../components/BrandLogo';
 
 export default function Login() {
   const { signIn, signUp, demoSignIn, signInWithGoogle, resetPassword } = useAuth();
@@ -59,6 +60,9 @@ export default function Login() {
         className="relative z-10 w-full max-w-md rounded-3xl border border-stone-200 bg-white/90 p-8 shadow-xl backdrop-blur-md"
       >
         <div className="text-center">
+          <div className="mb-4 flex justify-center">
+            <BrandLogo variant="dark" />
+          </div>
           <h1 className="font-serif text-3xl font-bold text-stone-900">
             {mode === 'login' && 'Welcome Back'}
             {mode === 'signup' && 'Create Account'}
@@ -66,7 +70,7 @@ export default function Login() {
           </h1>
           <p className="mt-1 text-sm text-stone-500">
             {mode === 'login' && 'Sign in to access your bag, wishlist & orders'}
-            {mode === 'signup' && 'Join Kora Men for curated Indian menswear'}
+            {mode === 'signup' && 'Join WearVibe for curated Indian menswear'}
             {mode === 'forgot' && 'Enter your email to receive a reset link'}
           </p>
         </div>
@@ -185,7 +189,7 @@ export default function Login() {
         <div className="mt-6 text-center text-xs text-stone-600">
           {mode === 'login' ? (
             <>
-              New to Kora Men?{' '}
+              New to WearVibe?{' '}
               <button
                 onClick={() => setMode('signup')}
                 className="font-semibold text-brand-600 hover:underline"

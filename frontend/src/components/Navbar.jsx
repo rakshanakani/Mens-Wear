@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
+import BrandLogo from './BrandLogo';
 
 export default function Navbar() {
   const { isAuthenticated, isAdmin, user, signOut } = useAuth();
@@ -51,10 +52,8 @@ export default function Navbar() {
         </button>
 
         {/* Brand Logo */}
-        <Link to="/" className="flex items-center gap-2">
-          <span className="font-serif text-2xl font-bold tracking-tight text-stone-900">
-            KORA <span className="text-brand-600">MEN</span>
-          </span>
+        <Link to="/" className="flex items-center transition-transform hover:scale-[1.02]">
+          <BrandLogo variant="dark" />
         </Link>
 
         {/* Desktop Links */}
@@ -73,6 +72,9 @@ export default function Navbar() {
           </NavLink>
           <NavLink to="/shop?category=shoes" className={navLinkClass}>
             Footwear
+          </NavLink>
+          <NavLink to="/track-order" className={navLinkClass}>
+            Track Order
           </NavLink>
           {isAdmin && (
             <NavLink

@@ -1,5 +1,6 @@
-import { BrowserRouter, Routes, Route, Outlet } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Outlet, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
+import { AnimatePresence, motion } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 
@@ -15,6 +16,7 @@ import Checkout from './pages/Checkout';
 import Login from './pages/Login';
 import ResetPassword from './pages/ResetPassword';
 import MyOrders from './pages/MyOrders';
+import TrackOrder from './pages/TrackOrder';
 import Profile from './pages/Profile';
 
 import Dashboard from './pages/admin/Dashboard';
@@ -24,11 +26,22 @@ import AdminOrders from './pages/admin/Orders';
 import AdminUsers from './pages/admin/Users';
 
 function StorefrontLayout() {
+  const location = useLocation();
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">
-        <Outlet />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24, ease: 'easeOut' }}
+          >
+            <Outlet />
+          </motion.div>
+        </AnimatePresence>
       </main>
       <Footer />
     </div>
@@ -49,6 +62,8 @@ export default function App() {
               <Route path="/product/:id" element={<ProductDetail />} />
               <Route path="/login" element={<Login />} />
               <Route path="/reset-password" element={<ResetPassword />} />
+              <Route path="/track-order" element={<TrackOrder />} />
+              <Route path="/track-order/:orderNumber" element={<TrackOrder />} />
 
               <Route
                 path="/cart"

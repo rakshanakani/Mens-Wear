@@ -178,6 +178,13 @@ const api = {
       return { data: { orders: store.orders.filter((o) => o.user_id === user.id) } };
     }
 
+    if (path.startsWith('/orders/track/')) {
+      const orderNum = decodeURIComponent(path.replace('/orders/track/', '')).toLowerCase();
+      const found = store.orders.find((o) => o.order_number.toLowerCase() === orderNum);
+      if (!found) throw makeError(404, `No order found with ID "${orderNum.toUpperCase()}"`);
+      return { data: { order: found } };
+    }
+
     if (path === '/orders/admin/stats') {
       const validOrders = store.orders.filter((o) => o.order_status !== 'cancelled');
       const totalSales = validOrders.reduce((s, o) => s + Number(o.total_amount), 0);
@@ -313,7 +320,7 @@ const api = {
 
       const order = {
         id: Date.now(),
-        order_number: `KORA-${Date.now().toString().slice(-6)}`,
+        order_number: `WV-${Date.now().toString().slice(-6)}`,
         user_id: user.id,
         customer_name: user.name,
         customer_email: user.email,

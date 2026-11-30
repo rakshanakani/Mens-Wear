@@ -15,9 +15,10 @@ export default function ProductCard({ product }) {
     <motion.div
       initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
+      whileHover={{ y: -4 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.35 }}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-shadow hover:shadow-lg"
+      transition={{ duration: 0.35, ease: 'easeOut' }}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-shadow duration-300 hover:shadow-xl"
     >
       {/* Image Container with hover zoom */}
       <div className="relative aspect-[4/5] overflow-hidden bg-stone-100">

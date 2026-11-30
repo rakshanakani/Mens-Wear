@@ -1,16 +1,15 @@
 import { Link } from 'react-router-dom';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   return (
     <footer className="border-t border-stone-200 bg-stone-950 text-stone-300">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
         <div>
-          <h3 className="font-serif text-2xl font-bold text-white">
-            KORA <span className="text-brand-500">MEN</span>
-          </h3>
+          <BrandLogo variant="light" />
           <p className="mt-3 text-sm leading-relaxed text-stone-400">
-            Contemporary Indian menswear crafted with breathable fabrics, tailored fits, and
-            timeless silhouettes for the modern man.
+            WearVibe — contemporary Indian menswear crafted with breathable fabrics, tailored fits,
+            and timeless silhouettes for the modern man.
           </p>
         </div>
 
@@ -54,8 +53,8 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link to="/orders" className="hover:text-white">
-                Track Orders
+              <Link to="/track-order" className="hover:text-white">
+                Track Order
               </Link>
             </li>
             <li>
@@ -77,7 +76,7 @@ export default function Footer() {
           </h4>
           <ul className="mt-4 space-y-2.5 text-sm text-stone-400">
             <li>Mumbai · Bengaluru · New Delhi</li>
-            <li>support@koramen.in</li>
+            <li>support@wearvibe.in</li>
             <li>Mon – Sat: 10:00 AM – 7:00 PM IST</li>
             <li className="pt-1 text-xs text-stone-500">
               100% Secure Payments via Razorpay &amp; UPI
@@ -87,7 +86,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-stone-800 px-4 py-5 text-center text-xs text-stone-500">
-        © {new Date().getFullYear()} Kora Men Apparel Pvt. Ltd. All rights reserved.
+        © {new Date().getFullYear()} WearVibe Apparel Pvt. Ltd. All rights reserved.
       </div>
     </footer>
   );
