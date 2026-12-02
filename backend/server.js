@@ -11,7 +11,7 @@ import {
 dotenv.config();
 
 const app = express();
-const PORT = Number(process.env.PORT) || 5000;
+const PORT = Number(process.env.EMAIL_SERVER_PORT || process.env.PORT) || 4000;
 
 app.use(helmet());
 app.use(

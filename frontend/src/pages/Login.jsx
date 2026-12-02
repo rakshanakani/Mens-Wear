@@ -7,7 +7,7 @@ import AnimatedBackground from '../components/AnimatedBackground';
 import BrandLogo from '../components/BrandLogo';
 
 export default function Login() {
-  const { signIn, signUp, demoSignIn, signInWithGoogle, resetPassword } = useAuth();
+  const { signIn, signUp, signInWithGoogle, resetPassword } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const redirectTo = location.state?.from?.pathname || '/';
@@ -158,31 +158,6 @@ export default function Login() {
             >
               Continue with Google
             </button>
-
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={async () => {
-                  await demoSignIn('customer');
-                  toast.success('Signed in as Demo Customer');
-                  navigate(redirectTo, { replace: true });
-                }}
-                className="rounded-full border border-stone-200 bg-stone-100 py-2 text-xs font-semibold text-stone-700 transition hover:bg-stone-200"
-              >
-                Demo Customer
-              </button>
-              <button
-                type="button"
-                onClick={async () => {
-                  await demoSignIn('admin');
-                  toast.success('Signed in as Demo Admin');
-                  navigate('/admin', { replace: true });
-                }}
-                className="rounded-full border border-amber-200 bg-amber-50 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100"
-              >
-                Demo Admin
-              </button>
-            </div>
           </>
         )}
 

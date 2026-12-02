@@ -113,6 +113,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LUXURY CRAFT & FABRIC STRIP */}
+      <section className="border-y border-stone-200 bg-stone-950 py-3.5 text-stone-200">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 text-xs font-medium tracking-[0.2em] uppercase sm:justify-between">
+          <span>Egyptian Combed Cotton</span>
+          <span className="hidden text-brand-500 sm:inline">•</span>
+          <span>13.5 oz Raw Selvedge Denim</span>
+          <span className="hidden text-brand-500 sm:inline">•</span>
+          <span>Handloom Chanderi &amp; Khadi</span>
+          <span className="hidden text-brand-500 sm:inline">•</span>
+          <span>Goodyear-Welted Leather</span>
+        </div>
+      </section>
+
       {/* FEATURED CATEGORIES */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
         <div className="flex items-end justify-between">
@@ -184,9 +197,15 @@ export default function Home() {
 
       {/* OFFERS BANNER */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-        <div className="relative overflow-hidden rounded-3xl bg-stone-900 px-6 py-12 text-white sm:px-14">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.45 }}
+          className="relative overflow-hidden rounded-3xl bg-stone-900 px-6 py-12 text-white shadow-xl sm:px-14"
+        >
           <div className="relative z-10 max-w-xl">
-            <span className="rounded-full bg-brand-600 px-3 py-1 text-xs font-bold uppercase">
+            <span className="rounded-full bg-brand-600 px-3 py-1 text-xs font-bold uppercase tracking-wider">
               Limited Time Offer
             </span>
             <h2 className="mt-4 font-serif text-3xl font-bold sm:text-4xl">
@@ -196,14 +215,84 @@ export default function Home() {
               Upgrade your wedding and boardroom wardrobe with Italian-cut suits, Bandhgalas, and
               Goodyear-welted boots.
             </p>
-            <Link
-              to="/shop?category=formal-wear"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-stone-950 transition hover:bg-brand-500 hover:text-white"
-            >
-              Shop Formal Edit
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link
+                to="/shop?category=formal-wear"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-stone-950 transition hover:bg-brand-500 hover:text-white"
+              >
+                Shop Formal Edit
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link
+                to="/shop?category=shoes"
+                className="inline-flex items-center gap-2 rounded-full border border-stone-600 px-6 py-3 text-sm font-semibold text-white transition hover:border-white"
+              >
+                Explore Footwear
+              </Link>
+            </div>
           </div>
+        </motion.div>
+      </section>
+
+      {/* SHOP BY OCCASION LOOKBOOK */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <div className="text-center">
+          <h2 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl">
+            Dressed for Every Occasion
+          </h2>
+          <p className="mt-1 text-sm text-stone-500">
+            Curated style edits tailored for the modern Indian lifestyle
+          </p>
+        </div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: 'Boardroom Sharp',
+              subtitle: '2-Ply Twill Shirts & Italian Suits',
+              img: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80',
+              to: '/shop?category=formal-wear',
+            },
+            {
+              title: 'Weekend Street',
+              subtitle: '400 GSM Hoodies & Selvedge Denim',
+              img: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
+              to: '/shop?category=hoodies',
+            },
+            {
+              title: 'Festive Heritage',
+              subtitle: 'Chanderi Silk Kurtas & Bandhgalas',
+              img: 'https://images.unsplash.com/photo-1597983073493-88cd35cf93b0?auto=format&fit=crop&w=800&q=80',
+              to: '/shop?category=ethnic-wear',
+            },
+          ].map((edit, idx) => (
+            <motion.div
+              key={edit.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+            >
+              <Link
+                to={edit.to}
+                className="group relative block aspect-[4/3] overflow-hidden rounded-3xl bg-stone-200 shadow-sm"
+              >
+                <img
+                  src={edit.img}
+                  alt={edit.title}
+                  loading="lazy"
+                  onError={handleImageError}
+                  className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                <div className="absolute bottom-5 left-5 text-white">
+                  <p className="text-xs font-medium text-amber-300 uppercase tracking-wider">
+                    {edit.subtitle}
+                  </p>
+                  <h3 className="mt-1 font-serif text-2xl font-bold">{edit.title}</h3>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
         </div>
       </section>
 

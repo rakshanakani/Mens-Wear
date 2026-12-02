@@ -93,10 +93,17 @@ export default function ProductCard({ product }) {
           </Link>
         </div>
 
-        <div className="mt-2.5 flex items-baseline gap-2">
-          <span className="text-base font-bold text-stone-900">{formatINR(displayPrice)}</span>
-          {discount > 0 && (
-            <span className="text-xs text-stone-400 line-through">{formatINR(product.price)}</span>
+        <div className="mt-2.5 flex items-center justify-between gap-2">
+          <div className="flex items-baseline gap-2">
+            <span className="text-base font-bold text-stone-900">{formatINR(displayPrice)}</span>
+            {discount > 0 && (
+              <span className="text-xs text-stone-400 line-through">{formatINR(product.price)}</span>
+            )}
+          </div>
+          {product.colors?.length > 0 && (
+            <span className="text-[11px] font-medium text-stone-400">
+              {product.colors.length} {product.colors.length === 1 ? 'color' : 'colors'}
+            </span>
           )}
         </div>
       </div>

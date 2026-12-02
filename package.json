@@ -4,7 +4,7 @@
   "private": true,
   "description": "WearVibe Storefront, Admin Panel & SMTP Notification Service",
   "scripts": {
-    "dev": "node -e \"const {spawn}=require('child_process');['backend','frontend'].forEach(d=>spawn('npm',['--prefix',d,'run','dev'],{stdio:'inherit',shell:true}))\"",
+    "dev": "node -e \"const {spawn}=require('child_process');['backend','frontend'].forEach(d=>spawn('npm --prefix '+d+' run dev',{stdio:'inherit',shell:true}))\"",
     "dev:backend": "npm --prefix backend run dev",
     "dev:frontend": "npm --prefix frontend run dev",
     "build": "npm --prefix frontend run build",

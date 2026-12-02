@@ -332,7 +332,7 @@ const api = {
         order_number: `WV-${Date.now().toString().slice(-6)}`,
         user_id: user.id,
         customer_name: user.name,
-        customer_email: user.email,
+        customer_email: body.customer_email || user.email,
         subtotal,
         shipping_fee,
         total_amount,

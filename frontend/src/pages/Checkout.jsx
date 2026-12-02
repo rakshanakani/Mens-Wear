@@ -14,6 +14,7 @@ export default function Checkout() {
 
   const [form, setForm] = useState({
     shipping_name: user?.name || '',
+    customer_email: user?.email || '',
     shipping_phone: user?.phone || '',
     shipping_address: user?.address_line1 || '',
     shipping_city: user?.city || '',
@@ -98,13 +99,24 @@ export default function Checkout() {
       <form onSubmit={handleCheckout} className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="space-y-5 rounded-2xl border border-stone-200 bg-white p-6 lg:col-span-2">
           <h2 className="text-lg font-bold text-stone-900">Shipping Address</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-3">
             <div>
               <label className="mb-1 block text-xs font-semibold">Full Name</label>
               <input
                 required
                 value={form.shipping_name}
                 onChange={(e) => setForm({ ...form, shipping_name: e.target.value })}
+                className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-brand-500"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-xs font-semibold">Email (for order updates)</label>
+              <input
+                type="email"
+                required
+                value={form.customer_email}
+                onChange={(e) => setForm({ ...form, customer_email: e.target.value })}
+                placeholder="you@gmail.com"
                 className="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm outline-none focus:border-brand-500"
               />
             </div>
